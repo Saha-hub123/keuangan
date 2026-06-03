@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (reportType.value === 'yearly') {
                 filterMonthGroup.style.display = 'none';
             } else {
-                filterMonthGroup.style.display = 'block';
+                filterMonthGroup.style.display = 'flex';
             }
             triggerReportUpdate();
         });

@@ -1,16 +1,16 @@
-id,date,type,category,amount,description
-tx1,2026-05-28,income,Gaji,5000000,Gaji bulan ini
-tx2,2026-05-28,expense,Tagihan,300000,Bayar Listrik
-tx3,2026-05-29,expense,Makanan,50000,Makan Siang
-tx4,2026-05-29,expense,Transportasi,20000,Bensin motor
-tx5,2026-05-30,expense,Hiburan,150000,Nonton Bioskop
-tx6,2026-05-30,expense,Makanan,75000,Makan Malam bersama teman
-tx7,2026-05-31,expense,Kesehatan,80000,Beli Vitamin
-tx8,2026-05-31,expense,Belanja,250000,Beli Pakaian kerja
-tx9,2026-06-01,income,Bonus,1000000,Bonus penyelesaian proyek
-tx10,2026-06-01,expense,Makanan,60000,Makan Siang
-tx11,2026-06-02,expense,Transportasi,50000,Ojek Online
-tx12,2026-06-02,expense,Tagihan,150000,Bayar Internet
-tx13,2026-06-03,expense,Makanan,45000,Makan Siang
-tx14,2026-06-03,expense,Lainnya Pengeluaran,100000,Sumbangan bulanan
-tx15,2026-06-03,income,Investasi,350000,Deviden saham
+Tanggal,Keterangan,Kategori,Tipe,Nominal
+2026-05-30T09:15,Gaji Bulan Mei,Gaji,income,8500000
+2026-05-30T10:30,Beli Token Listrik,Tagihan,expense,300000
+2026-05-31T12:00,Makan Siang Nasi Padang,Makanan,expense,45000
+2026-05-31T15:45,Isi Bensin Motor,Transportasi,expense,50000
+2026-06-01T08:20,Sarapan Bubur,Makanan,expense,15000
+2026-06-01T14:10,Bonus Proyek Klien,Bonus,income,1200000
+2026-06-01T16:30,Belanja Bulanan Supermarket,Belanja,expense,650000
+2026-06-02T10:00,Langganan Internet,Tagihan,expense,350000
+2026-06-02T13:15,Makan Siang Bareng Teman,Makanan,expense,85000
+2026-06-02T19:45,Nonton Bioskop,Hiburan,expense,120000
+2026-06-03T07:30,Ongkos KRL,Transportasi,expense,10000
+2026-06-03T11:00,Cemilan & Kopi,Makanan,expense,45000
+2026-06-03T14:20,Beli Obat Apotek,Kesehatan,expense,150000
+2026-06-03T17:00,Hasil Jual Barang Bekas,Lainnya Pemasukan,income,450000
+2026-06-03T19:30,Makan Malam Sate Ayam,Makanan,expense,35000

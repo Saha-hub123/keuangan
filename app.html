@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keuangan Pribadi</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: { DEFAULT: '#4F46E5', hover: '#4338CA' },
+                        success: '#10B981',
+                        danger: '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-gray-100 text-gray-900 antialiased;
+            }
+        }
+
+        @layer components {
+            .btn {
+                @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-300 text-sm;
+            }
+            .btn-primary {
+                @apply bg-indigo-600 text-white hover:bg-indigo-700 hover:-translate-y-[1px] hover:shadow-md;
+            }
+            .btn-outline {
+                @apply bg-transparent border border-gray-200 text-gray-900 hover:bg-gray-100;
+            }
+            .btn-icon {
+                @apply bg-white w-8 h-8 rounded-full flex items-center justify-center cursor-pointer text-indigo-600 shadow-sm transition-colors duration-300 shrink-0 hover:bg-indigo-600 hover:text-white border-none;
+            }
+            
+            .card {
+                @apply bg-white rounded-2xl p-6 shadow-sm;
+            }
+
+            .form-group {
+                @apply mb-6;
+            }
+            .form-group label {
+                @apply block mb-2 font-semibold text-gray-900 text-sm;
+            }
+            .form-control {
+                @apply w-full px-4 py-3 border border-gray-200 rounded-lg font-sans text-base text-gray-900 bg-white transition-all duration-300 focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/15;
+                box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+            }
+            
+            /* Radio Group */
+            .radio-group {
+                @apply grid grid-cols-2 gap-4;
+            }
+            .radio-card {
+                @apply relative border border-gray-200 rounded-lg p-3 text-center cursor-pointer font-medium transition-colors duration-300;
+            }
+            .radio-card input {
+                @apply absolute opacity-0;
+            }
+            .radio-card.income:has(input:checked) {
+                @apply border-emerald-500;
+                background-color: rgba(16, 185, 129, 0.05);
+            }
+            .radio-card.income input:checked + span {
+                @apply text-emerald-500;
+            }
+            .radio-card.expense:has(input:checked) {
+                @apply border-red-500;
+                background-color: rgba(239, 68, 68, 0.05);
+            }
+            .radio-card.expense input:checked + span {
+                @apply text-red-500;
+            }
+
+            /* Custom Select */
+            select.form-control {
+                @apply hidden;
+            }
+            .custom-select-container {
+                @apply relative w-full;
+            }
+            .custom-select-trigger {
+                @apply flex justify-between items-center cursor-pointer bg-white select-none;
+            }
+            .custom-select-trigger i {
+                @apply text-gray-500 text-xs transition-transform duration-300;
+            }
+            .custom-select-container.open .custom-select-trigger i {
+                @apply rotate-180;
+            }
+            .custom-select-container.open .custom-select-trigger {
+                @apply border-indigo-600 ring-4 ring-indigo-600/15;
+            }
+            .custom-select-options {
+                @apply absolute top-[calc(100%+5px)] left-0 w-full bg-white border border-gray-200 rounded-lg shadow-lg z-[100] max-h-[250px] overflow-y-auto hidden flex-col py-2;
+            }
+            .custom-select-container.open .custom-select-options {
+                @apply flex;
+            }
+            .custom-option {
+                @apply px-5 py-3 cursor-pointer transition-colors duration-300 text-gray-900 text-[0.95rem] hover:bg-indigo-600/5 hover:text-indigo-600;
+            }
+            .custom-option.selected {
+                @apply bg-indigo-600/10 text-indigo-600 font-semibold;
+            }
+            .custom-option.disabled {
+                @apply text-gray-500 cursor-not-allowed bg-transparent hover:bg-transparent hover:text-gray-500;
+            }
+            .custom-option.grouped {
+                @apply pl-8;
+            }
+            .custom-select-optgroup-label {
+                @apply px-5 py-2 text-xs font-bold text-gray-500 uppercase tracking-wide bg-gray-100 my-1;
+            }
+
+            /* Modals */
+            .modal {
+                @apply hidden fixed inset-0 w-full h-full bg-black/50 z-[100] justify-center items-center backdrop-blur-sm;
+            }
+            .modal.show {
+                @apply flex;
+                animation: fadeIn 0.2s ease-out;
+            }
+            .modal-content {
+                @apply bg-white w-full max-w-[500px] rounded-2xl shadow-xl m-4 flex flex-col max-h-[90vh];
+                animation: slideUp 0.3s ease-out;
+            }
+            .modal-header {
+                @apply p-6 border-b border-gray-200 flex justify-between items-center shrink-0;
+            }
+            .modal-body {
+                @apply p-6 overflow-y-auto;
+            }
+            
+            /* Sidebar Nav */
+            .nav-btn {
+                @apply bg-transparent border-none px-5 py-4 font-sans font-semibold text-gray-500 cursor-pointer rounded-lg transition-colors duration-300 flex items-center gap-4 text-base text-left hover:bg-indigo-600/5 hover:text-indigo-700;
+            }
+            .nav-btn.active {
+                @apply bg-indigo-600/10 text-indigo-600 border-r-4 border-indigo-600;
+            }
+
+            /* Table */
+            .transaction-table {
+                @apply w-full border-collapse text-left;
+            }
+            .transaction-table th {
+                @apply p-4 border-b-2 border-gray-200 text-gray-500 font-semibold text-sm;
+            }
+            .transaction-table td {
+                @apply p-4 border-b border-gray-200 text-[0.95rem] transition-colors;
+            }
+            .transaction-table tr:hover td {
+                @apply bg-gray-50;
+            }
+            
+            .text-success { @apply text-emerald-500 font-semibold; }
+            .text-danger { @apply text-red-500 font-semibold; }
+            .text-muted { @apply text-gray-500; }
+            
+            .btn-del {
+                @apply text-danger bg-transparent border-none cursor-pointer text-base p-1 transition-transform hover:scale-110 hover:text-red-700;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="flex flex-col md:flex-row h-screen overflow-hidden">
+        <!-- SIDEBAR -->
+        <aside class="w-full md:w-[280px] bg-white border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-6 shrink-0 z-20">
+            <div class="text-2xl font-bold text-primary flex items-center gap-3 mb-6 md:mb-10">
+                <i class="fa-solid fa-wallet"></i>
+                <span>KeuanganKu</span>
+            </div>
+            
+            <div class="mb-4 md:mb-8">
+                <label for="active-book" class="sr-only">Buku Kas</label>
+                <div class="flex items-center gap-2 bg-gray-100 p-2 rounded-lg">
+                    <i class="fa-solid fa-book ml-2 text-gray-600"></i>
+                    <!-- Use an inner div to contain the custom select logic smoothly -->
+                    <div class="flex-1 min-w-0">
+                        <select id="active-book" class="book-select form-control">
+                            <!-- Dynamically populated -->
+                        </select>
+                    </div>
+                    <button id="btn-new-book" class="btn-icon" title="Buat Buku Kas Baru"><i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+
+            <nav class="flex flex-row md:flex-col gap-2 overflow-x-auto md:overflow-visible">
+                <button id="tab-dashboard" class="nav-btn active shrink-0">
+                    <i class="fa-solid fa-chart-pie w-6 text-center text-xl"></i> Dashboard
+                </button>
+                <button id="tab-report" class="nav-btn shrink-0">
+                    <i class="fa-solid fa-file-invoice w-6 text-center text-xl"></i> Laporan
+                </button>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT WRAPPER -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white p-5 md:px-8 md:py-5 flex flex-col md:flex-row justify-between md:items-center border-b border-gray-200 z-10 gap-4">
+                <h2 id="page-title" class="text-xl font-semibold text-gray-900 m-0">Dashboard</h2>
+                <div class="flex flex-wrap md:flex-nowrap justify-center md:justify-end gap-3 w-full md:w-auto">
+                    <button id="btn-export-csv" class="btn btn-outline"><i class="fa-solid fa-download"></i> Export CSV</button>
+                    <button id="btn-import-csv" class="btn btn-outline"><i class="fa-solid fa-upload"></i> Import CSV</button>
+                    <input type="file" id="csv-file-input" accept=".csv" class="hidden">
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto p-4 md:p-8 flex flex-col gap-8">
+                <!-- VIEW: DASHBOARD -->
+                <div id="view-dashboard" class="flex flex-col gap-8">
+                    <!-- Dashboard Summary -->
+                    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="card border-l-4 border-primary hover:-translate-y-1 transition-transform">
+                            <h3 class="text-sm text-gray-500 font-medium mb-2">Saldo Saat Ini</h3>
+                            <h2 id="total-balance" class="text-3xl font-bold">Rp 0</h2>
+                        </div>
+                        <div class="card border-l-4 border-success hover:-translate-y-1 transition-transform">
+                            <h3 class="text-sm text-gray-500 font-medium mb-2">Pemasukan <i class="fa-solid fa-arrow-trend-up text-success"></i></h3>
+                            <h2 id="total-income" class="text-3xl font-bold text-success">Rp 0</h2>
+                        </div>
+                        <div class="card border-l-4 border-danger hover:-translate-y-1 transition-transform">
+                            <h3 class="text-sm text-gray-500 font-medium mb-2">Pengeluaran <i class="fa-solid fa-arrow-trend-down text-danger"></i></h3>
+                            <h2 id="total-expense" class="text-3xl font-bold text-danger">Rp 0</h2>
+                        </div>
+                    </section>
+
+                    <!-- Charts Section -->
+                    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="card lg:col-span-2">
+                            <h3 class="text-base text-gray-900 mb-4 font-medium">Statistik Harian (7 Hari Terakhir)</h3>
+                            <div class="relative h-[300px] w-full">
+                                <canvas id="dailyChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-base text-gray-900 mb-4 font-medium">Pengeluaran per Kategori</h3>
+                            <div class="relative h-[300px] w-full">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Transactions Section -->
+                    <section class="card">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-lg font-semibold text-gray-900">Riwayat Transaksi</h3>
+                            <button id="btn-add-transaction" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Catat Transaksi</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="transaction-table">
+                                <thead>
+                                    <tr>
+                                        <th>Waktu & Tanggal</th>
+                                        <th>Keterangan</th>
+                                        <th>Kategori</th>
+                                        <th>Pemasukan</th>
+                                        <th>Pengeluaran</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transaction-list">
+                                    <!-- Transaksi akan dirender di sini via JS -->
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted">Belum ada transaksi</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div> <!-- End of VIEW: DASHBOARD -->
+
+                <!-- VIEW: REPORTS -->
+                <div id="view-report" class="hidden flex-col gap-8">
+                    <div class="card flex flex-wrap items-center gap-6">
+                        <div class="flex items-center gap-2">
+                            <label class="font-medium text-gray-900 text-sm">Pilih Jenis Laporan:</label>
+                            <div class="w-40">
+                                <select id="report-type" class="form-control">
+                                    <option value="monthly">Bulanan</option>
+                                    <option value="yearly">Tahunan</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2" id="filter-year-group">
+                            <label class="font-medium text-gray-900 text-sm">Tahun:</label>
+                            <div class="w-32">
+                                <select id="report-year" class="form-control"></select>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2" id="filter-month-group">
+                            <label class="font-medium text-gray-900 text-sm">Bulan:</label>
+                            <div class="w-40">
+                                <select id="report-month" class="form-control">
+                                    <option value="1">Januari</option><option value="2">Februari</option>
+                                    <option value="3">Maret</option><option value="4">April</option>
+                                    <option value="5">Mei</option><option value="6">Juni</option>
+                                    <option value="7">Juli</option><option value="8">Agustus</option>
+                                    <option value="9">September</option><option value="10">Oktober</option>
+                                    <option value="11">November</option><option value="12">Desember</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Report Summary -->
+                    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="card border-l-4 border-primary hover:-translate-y-1 transition-transform">
+                            <h3 class="text-sm text-gray-500 font-medium mb-2">Saldo Periode Ini</h3>
+                            <h2 id="report-balance" class="text-3xl font-bold">Rp 0</h2>
+                        </div>
+                        <div class="card border-l-4 border-success hover:-translate-y-1 transition-transform">
+                            <h3 class="text-sm text-gray-500 font-medium mb-2">Pemasukan <i class="fa-solid fa-arrow-trend-up text-success"></i></h3>
+                            <h2 id="report-income" class="text-3xl font-bold text-success">Rp 0</h2>
+                        </div>
+                        <div class="card border-l-4 border-danger hover:-translate-y-1 transition-transform">
+                            <h3 class="text-sm text-gray-500 font-medium mb-2">Pengeluaran <i class="fa-solid fa-arrow-trend-down text-danger"></i></h3>
+                            <h2 id="report-expense" class="text-3xl font-bold text-danger">Rp 0</h2>
+                        </div>
+                    </section>
+
+                    <section class="card block">
+                        <h3 class="text-base text-gray-900 mb-4 font-medium">Pengeluaran per Kategori (Laporan)</h3>
+                        <div class="relative h-[350px] w-full">
+                            <canvas id="reportCategoryChart"></canvas>
+                        </div>
+                    </section>
+
+                    <!-- Report Transactions -->
+                    <section class="card">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-lg font-semibold text-gray-900">Riwayat Transaksi (Laporan)</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="transaction-table">
+                                <thead>
+                                    <tr>
+                                        <th>Waktu & Tanggal</th>
+                                        <th>Keterangan</th>
+                                        <th>Kategori</th>
+                                        <th>Pemasukan</th>
+                                        <th>Pengeluaran</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="report-transaction-list">
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted">Belum ada transaksi</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div> <!-- End of VIEW: REPORTS -->
+            </main>
+        </div> <!-- End of MAIN CONTENT WRAPPER -->
+    </div> <!-- End of APP CONTAINER -->
+
+    <!-- Modal: Add Transaction -->
+    <div id="modal-transaction" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-tx-title" class="text-xl font-bold text-gray-900">Catat Transaksi</h3>
+                <button class="close-modal text-gray-500 hover:text-gray-900 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-transaction">
+                    <input type="hidden" id="tx-id">
+                    <div class="form-group">
+                        <label>Jenis Transaksi</label>
+                        <div class="radio-group">
+                            <label class="radio-card income">
+                                <input type="radio" name="tx-type" value="income" required>
+                                <span>Pemasukan</span>
+                            </label>
+                            <label class="radio-card expense">
+                                <input type="radio" name="tx-type" value="expense" required>
+                                <span>Pengeluaran</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="tx-date">Waktu & Tanggal</label>
+                        <input type="datetime-local" id="tx-date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tx-amount">Nominal (Rp)</label>
+                        <input type="text" id="tx-amount" class="form-control" placeholder="Contoh: 50.000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tx-category">Kategori</label>
+                        <select id="tx-category" class="form-control" required>
+                            <option value="" disabled selected>Pilih Kategori</option>
+                            <optgroup label="Pengeluaran" class="opt-expense">
+                                <option value="Makanan">Makanan & Minuman</option>
+                                <option value="Transportasi">Transportasi</option>
+                                <option value="Tagihan">Tagihan & Utilitas</option>
+                                <option value="Hiburan">Hiburan</option>
+                                <option value="Belanja">Belanja</option>
+                                <option value="Kesehatan">Kesehatan</option>
+                                <option value="Lainnya Pengeluaran">Lainnya</option>
+                            </optgroup>
+                            <optgroup label="Pemasukan" class="opt-income">
+                                <option value="Gaji">Gaji</option>
+                                <option value="Bonus">Bonus</option>
+                                <option value="Investasi">Hasil Investasi</option>
+                                <option value="Pemberian">Pemberian</option>
+                                <option value="Lainnya Pemasukan">Lainnya</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tx-desc">Keterangan</label>
+                        <input type="text" id="tx-desc" class="form-control" placeholder="Contoh: Makan siang di warteg" required>
+                    </div>
+                    <div class="flex justify-end gap-4 mt-8">
+                        <button type="button" class="btn btn-outline btn-cancel">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Book -->
+    <div id="modal-book" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="text-xl font-bold text-gray-900">Buat Buku Kas Baru</h3>
+                <button class="close-modal text-gray-500 hover:text-gray-900 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-book">
+                    <div class="form-group">
+                        <label for="book-name">Nama Buku</label>
+                        <input type="text" id="book-name" class="form-control" placeholder="Contoh: Keuangan Bisnis" required>
+                    </div>
+                    <div class="flex justify-end gap-4 mt-8">
+                        <button type="button" class="btn btn-outline btn-cancel">Batal</button>
+                        <button type="submit" class="btn btn-primary">Buat Buku</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- PapaParse (CSV) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    
+    <!-- Application Logic -->
+    <script src="js/custom-select.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/statistics.js"></script>
+    <script src="js/csv-handler.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
