@@ -22,7 +22,7 @@ class CustomSelect {
         this.trigger.className = 'custom-select-trigger form-control';
         
         const selectedOption = this.originalSelect.options[this.originalSelect.selectedIndex];
-        this.trigger.innerHTML = `<span>${selectedOption ? selectedOption.text : 'Pilih...'}</span><i class="fa-solid fa-chevron-down"></i>`;
+        this.trigger.innerHTML = `<span class="truncate block flex-1 text-left mr-2">${selectedOption ? selectedOption.text : 'Pilih...'}</span><i class="fa-solid fa-chevron-down shrink-0"></i>`;
         
         // Options container
         this.optionsList = document.createElement('div');

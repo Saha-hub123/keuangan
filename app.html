@@ -58,7 +58,7 @@
                 @apply block mb-2 font-semibold text-gray-900 text-sm;
             }
             .form-control {
-                @apply w-full px-4 py-3 border border-gray-200 rounded-lg font-sans text-base text-gray-900 bg-white transition-all duration-300 focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/15;
+                @apply w-full px-3 py-2 md:px-4 md:py-3 border border-gray-200 rounded-lg font-sans text-sm md:text-base text-gray-900 bg-white transition-all duration-300 focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/15;
                 box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
             }
             
@@ -95,7 +95,7 @@
                 @apply relative w-full;
             }
             .custom-select-trigger {
-                @apply flex justify-between items-center cursor-pointer bg-white select-none;
+                @apply flex justify-between items-center cursor-pointer bg-white select-none !px-3 !py-2 !text-sm;
             }
             .custom-select-trigger i {
                 @apply text-gray-500 text-xs transition-transform duration-300;
@@ -113,7 +113,7 @@
                 @apply flex;
             }
             .custom-option {
-                @apply px-5 py-3 cursor-pointer transition-colors duration-300 text-gray-900 text-[0.95rem] hover:bg-indigo-600/5 hover:text-indigo-600;
+                @apply px-4 py-2 md:px-5 md:py-3 cursor-pointer transition-colors duration-300 text-gray-900 text-sm md:text-[0.95rem] hover:bg-indigo-600/5 hover:text-indigo-600;
             }
             .custom-option.selected {
                 @apply bg-indigo-600/10 text-indigo-600 font-semibold;
@@ -149,7 +149,7 @@
             
             /* Sidebar Nav */
             .nav-btn {
-                @apply bg-transparent border-none px-5 py-4 font-sans font-semibold text-gray-500 cursor-pointer rounded-lg transition-colors duration-300 flex items-center gap-4 text-base text-left hover:bg-indigo-600/5 hover:text-indigo-700;
+                @apply bg-transparent border-none px-3 py-1.5 md:px-5 md:py-4 font-sans font-semibold text-gray-500 cursor-pointer rounded-lg transition-colors duration-300 flex items-center gap-1.5 md:gap-4 text-[0.8rem] md:text-base text-left hover:bg-indigo-600/5 hover:text-indigo-700;
             }
             .nav-btn.active {
                 @apply bg-indigo-600/10 text-indigo-600 border-r-4 border-indigo-600;
@@ -191,48 +191,50 @@
 <body>
     <div class="flex flex-col md:flex-row h-screen overflow-hidden">
         <!-- SIDEBAR -->
-        <aside class="w-full md:w-[280px] bg-white border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-6 shrink-0 z-20">
-            <div class="text-2xl font-bold text-primary flex items-center gap-3 mb-6 md:mb-10">
-                <i class="fa-solid fa-wallet"></i>
-                <span>KeuanganKu</span>
-            </div>
-            
-            <div class="mb-4 md:mb-8">
-                <label for="active-book" class="sr-only">Buku Kas</label>
-                <div class="flex items-center gap-2 bg-gray-100 p-2 rounded-lg">
-                    <i class="fa-solid fa-book ml-2 text-gray-600"></i>
-                    <!-- Use an inner div to contain the custom select logic smoothly -->
-                    <div class="flex-1 min-w-0">
-                        <select id="active-book" class="book-select form-control">
-                            <!-- Dynamically populated -->
-                        </select>
+        <aside class="w-full md:w-[280px] bg-white border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-3 md:p-6 shrink-0 z-20">
+            <!-- Header Section (Mobile row, Desktop col) -->
+            <div class="flex flex-row md:flex-col justify-between items-center md:items-start mb-3 md:mb-0 gap-3">
+                <div class="text-lg md:text-2xl font-bold text-primary flex items-center gap-2 md:gap-3 md:mb-10 shrink-0">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span class="hidden sm:inline-block md:inline-block">KeuanganKu</span>
+                </div>
+                
+                <div class="flex-1 md:w-full min-w-0 md:mb-8">
+                    <label for="active-book" class="sr-only">Buku Kas</label>
+                    <div class="flex items-center gap-1 md:gap-2 bg-gray-100 p-1 md:p-2 rounded-lg w-full">
+                        <i class="fa-solid fa-book mx-2 text-gray-600 hidden md:inline-block"></i>
+                        <div class="flex-1 min-w-0">
+                            <select id="active-book" class="book-select form-control">
+                                <!-- Dynamically populated -->
+                            </select>
+                        </div>
+                        <button id="btn-new-book" class="btn-icon w-8 h-8 md:w-8 md:h-8 shrink-0 !bg-transparent md:!bg-white" title="Buat Buku Kas Baru"><i class="fa-solid fa-plus text-sm md:text-base"></i></button>
                     </div>
-                    <button id="btn-new-book" class="btn-icon" title="Buat Buku Kas Baru"><i class="fa-solid fa-plus"></i></button>
                 </div>
             </div>
 
-            <nav class="flex flex-row md:flex-col gap-2 overflow-x-auto md:overflow-visible">
+            <nav class="flex flex-row md:flex-col gap-1 md:gap-2 overflow-x-auto md:overflow-visible pb-1 md:pb-0">
                 <button id="tab-dashboard" class="nav-btn active shrink-0">
-                    <i class="fa-solid fa-chart-pie w-6 text-center text-xl"></i> Dashboard
+                    <i class="fa-solid fa-chart-pie w-4 md:w-6 text-center text-base md:text-xl"></i> Dashboard
                 </button>
                 <button id="tab-report" class="nav-btn shrink-0">
-                    <i class="fa-solid fa-file-invoice w-6 text-center text-xl"></i> Laporan
+                    <i class="fa-solid fa-file-invoice w-4 md:w-6 text-center text-base md:text-xl"></i> Laporan
                 </button>
             </nav>
         </aside>
 
         <!-- MAIN CONTENT WRAPPER -->
-        <div class="flex-1 flex flex-col overflow-hidden">
-            <header class="bg-white p-5 md:px-8 md:py-5 flex flex-col md:flex-row justify-between md:items-center border-b border-gray-200 z-10 gap-4">
-                <h2 id="page-title" class="text-xl font-semibold text-gray-900 m-0">Dashboard</h2>
-                <div class="flex flex-wrap md:flex-nowrap justify-center md:justify-end gap-3 w-full md:w-auto">
-                    <button id="btn-export-csv" class="btn btn-outline"><i class="fa-solid fa-download"></i> Export CSV</button>
-                    <button id="btn-import-csv" class="btn btn-outline"><i class="fa-solid fa-upload"></i> Import CSV</button>
+        <div class="flex-1 flex flex-col overflow-y-auto overflow-x-hidden">
+            <header class="bg-white p-4 md:px-8 md:py-5 flex flex-row justify-between items-center border-b border-gray-200 z-10 gap-2 md:gap-4 shrink-0">
+                <h2 id="page-title" class="text-lg md:text-xl font-semibold text-gray-900 m-0 shrink-0">Dashboard</h2>
+                <div class="flex flex-row justify-end gap-1 md:gap-3 w-auto">
+                    <button id="btn-export-csv" class="btn btn-outline py-1.5 px-2 md:py-2 md:px-4 text-xs md:text-sm"><i class="fa-solid fa-download"></i> <span class="hidden sm:inline">Export</span></button>
+                    <button id="btn-import-csv" class="btn btn-outline py-1.5 px-2 md:py-2 md:px-4 text-xs md:text-sm"><i class="fa-solid fa-upload"></i> <span class="hidden sm:inline">Import</span></button>
                     <input type="file" id="csv-file-input" accept=".csv" class="hidden">
                 </div>
             </header>
 
-            <main class="flex-1 overflow-y-auto p-4 md:p-8 flex flex-col gap-8">
+            <main class="p-4 md:p-8 flex flex-col gap-8 shrink-0 pb-12">
                 <!-- VIEW: DASHBOARD -->
                 <div id="view-dashboard" class="flex flex-col gap-8">
                     <!-- Dashboard Summary -->
