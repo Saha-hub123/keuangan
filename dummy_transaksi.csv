@@ -1,0 +1,16 @@
+id,date,type,category,amount,description
+tx1,2026-05-28,income,Gaji,5000000,Gaji bulan ini
+tx2,2026-05-28,expense,Tagihan,300000,Bayar Listrik
+tx3,2026-05-29,expense,Makanan,50000,Makan Siang
+tx4,2026-05-29,expense,Transportasi,20000,Bensin motor
+tx5,2026-05-30,expense,Hiburan,150000,Nonton Bioskop
+tx6,2026-05-30,expense,Makanan,75000,Makan Malam bersama teman
+tx7,2026-05-31,expense,Kesehatan,80000,Beli Vitamin
+tx8,2026-05-31,expense,Belanja,250000,Beli Pakaian kerja
+tx9,2026-06-01,income,Bonus,1000000,Bonus penyelesaian proyek
+tx10,2026-06-01,expense,Makanan,60000,Makan Siang
+tx11,2026-06-02,expense,Transportasi,50000,Ojek Online
+tx12,2026-06-02,expense,Tagihan,150000,Bayar Internet
+tx13,2026-06-03,expense,Makanan,45000,Makan Siang
+tx14,2026-06-03,expense,Lainnya Pengeluaran,100000,Sumbangan bulanan
+tx15,2026-06-03,income,Investasi,350000,Deviden saham
